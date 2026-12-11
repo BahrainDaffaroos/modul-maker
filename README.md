@@ -4,6 +4,14 @@ A [Claude](https://claude.ai) skill that turns a folder of course material (PDF,
 
 > 🇮🇩 **Ringkasan:** Skill Claude untuk mengubah folder materi kuliah (PDF, DOCX, PPTX, TXT) menjadi satu file HTML modul belajar yang interaktif dan bisa dibuka offline. Topik klinis mendapat kasus SOAP dan poin konseling; mata kuliah lain mendapat poin inti, tabel, dan soal latihan dengan jawaban tersembunyi. Cukup bilang *"buat modul dari folder ini"*.
 
+## Screenshots
+
+| Dark mode | Light mode |
+|---|---|
+| ![Topic page in dark mode](docs/1796977506786_image.png) | ![Topic page in light mode](docs/1796977528852_97955B56-794A-483E-B8EB-352C0174148C.png) |
+| **Treatment algorithm with source tags** | **Highlighted must-know phrases** |
+| ![Treatment algorithm](docs/1796977555359_30489476-0B1D-4709-AA25-17303418D41A.png) | ![Highlights and outside-source tags](docs/1796977571734_4EC5EA23-3E31-4C2C-9749-149E23C4BEA3.png) |
+
 ## Features
 
 - **Any subject.** Two modes:
