@@ -1,6 +1,6 @@
 ---
 name: modul-maker
-description: Turn a folder of study sources (PDF, DOCX, PPTX, TXT) into one interactive offline HTML exam module, any subject. Clinical topics get SOAP cases and highlighted patient counseling; other subjects get key points, tables, and practice questions with hidden answers. Use when the user says "buat modul", "bikin modul dari folder ini", "/modul-maker", or asks to turn course material into a study module for an exam.
+description: Turn a folder of study sources (PDF, DOCX, PPTX, TXT) into one interactive offline HTML exam module, any subject. Clinical topics get SOAP cases and highlighted patient counseling; other subjects get key points, tables, and practice questions with hidden answers. Use when the user says "buat modul", "bikin modul dari folder ini", "/modul-maker", or asks to turn course material into a study module for an exam. Pastikan sebelum eksekusi, tanyakan apa keinginan dari user.
 ---
 
 # modul-maker
