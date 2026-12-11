@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="author" content="{{AUTHOR}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Serif headings + humanist sans body: textbook feel, readable for long sessions. Georgia/system fallback keeps it usable offline. */
+:root{
+  --paper:#F7F3EA; --sheet:#FFFDF8; --ink:#22201C; --soft:#57524A; --line:#DDD5C6;
+  --accent:#8E3420; --accent-ink:#FFFFFF;
+  --mark:#F6DC6B; --mark-ink:#22201C; --ok:#2F6B3A;
+  --serif:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#1B1A17; --sheet:#24221E; --ink:#ECE6DA; --soft:#BDB5A6; --line:#3A362F;
+    --accent:#E6957A; --accent-ink:#1B1A17;
+    --mark:#6B5514; --mark-ink:#FFF3C8; --ok:#8FCB97;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1B1A17; --sheet:#24221E; --ink:#ECE6DA; --soft:#BDB5A6; --line:#3A362F;
+  --accent:#E6957A; --accent-ink:#1B1A17;
+  --mark:#6B5514; --mark-ink:#FFF3C8; --ok:#8FCB97;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--sans)}
+a,button,summary,label,[role="button"],[role="tab"]{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.25;margin:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--sheet);padding:8px 12px;z-index:9}
+
+/* Header */
+.top{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.top-in{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:1.15rem;margin-right:auto}
+.top h1 span{color:var(--soft);font-weight:500}
+.btn{font:600 .95rem var(--sans);min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--sheet);color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn:active{transform:translateY(1px)}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.prog{font-size:.9rem;color:var(--soft)}
+
+/* Layout */
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:32px}
+nav.side{position:sticky;top:70px;align-self:start;padding:20px 0;max-height:calc(100vh - 70px);overflow:auto}
+.side h2{font:700 .8rem var(--sans);color:var(--soft);margin:18px 0 6px;letter-spacing:.02em}
+.side h2:first-child{margin-top:0}
+.side a{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+.side a:hover{background:var(--sheet)}
+.side a[aria-current="page"]{background:var(--ink);color:var(--paper)}
+.side .done{color:var(--ok);font-weight:700}
+.side a[aria-current="page"] .done{color:var(--paper)}
+main{padding:24px 0 80px;min-width:0}
+
+/* Topic head */
+.t-head{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.t-head h2{font-size:2rem}
+.t-head .grp{font:600 .9rem var(--sans);color:var(--accent)}
+.t-head .by{margin:0;font-size:.9rem;color:var(--soft)}
+.t-head .by strong{color:var(--ink);font-family:var(--serif)}
+.src{font-size:.85rem;color:var(--soft);margin:8px 0 0}
+.tabs{display:flex;gap:4px;margin:18px 0 22px;overflow-x:auto;scrollbar-width:thin}
+.tabs button{font:600 .95rem var(--sans);min-height:44px;padding:8px 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--soft);white-space:nowrap}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+
+/* Content blocks */
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px 28px}
+.blk h3{font-size:1.15rem;margin-bottom:6px}
+ul.pts{margin:0;padding-left:1.15em}
+ul.pts li{margin:3px 0}
+.sec{margin:30px 0 0}
+.sec>h3{font-size:1.3rem;margin-bottom:10px}
+.tag{display:inline-block;font:600 .72rem var(--sans);color:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.algo{counter-reset:s;list-style:none;padding:0;margin:0;border-left:2px solid var(--line)}
+.algo li{position:relative;padding:4px 0 12px 22px}
+.algo li::before{content:"";position:absolute;left:-7px;top:12px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--accent)}
+.algo b{display:block;font-family:var(--serif)}
+.trap{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.trap h3{color:var(--accent)}
+
+/* Highlighter: the identity motif; marks the exact words to say to the patient */
+mark{background:linear-gradient(100deg,transparent 0 2%,var(--mark) 3% 97%,transparent 98%);color:var(--mark-ink);padding:0 3px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+body.cloze mark{color:transparent;user-select:none}
+body.cloze mark.show{color:var(--mark-ink)}
+body.cloze mark:not(.show){cursor:pointer}
+.legend{font-size:.9rem;color:var(--soft);margin:0 0 16px}
+
+/* Drug table: table on wide screens, stacked rows on narrow */
+.dt{width:100%;border-collapse:collapse;font-size:.95rem}
+.dt th{text-align:left;font:700 .85rem var(--sans);color:var(--soft);border-bottom:2px solid var(--ink);padding:8px 10px}
+.dt td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+.dt td:first-child{font-weight:700}
+.dt td .tag{margin-left:0}
+.dt tr.kls td{background:var(--sheet);font:700 .9rem var(--serif);color:var(--accent);padding-top:14px}
+
+/* Counseling cards */
+.kons{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.kc{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
+.kc .kh{font-size:1.05rem;margin-bottom:6px}
+footer{max-width:1240px;margin:0 auto;padding:16px;border-top:1px solid var(--line);font-size:.85rem;color:var(--soft)}
+
+/* Case */
+.case{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:28px}
+.case>h3{font-size:1.3rem;margin-bottom:8px}
+.case .story{margin:0 0 14px;white-space:pre-line}
+.rx{border:1px dashed var(--soft);border-radius:8px;padding:10px 14px 10px 52px;position:relative;margin:0 0 14px;font-size:.97rem}
+.rx::before{content:"R/";position:absolute;left:14px;top:8px;font:700 1.3rem var(--serif);color:var(--accent)}
+.rx ul{margin:0;padding-left:1em}
+.qs{margin:0 0 14px}
+.qs ol{margin:4px 0 0;padding-left:1.3em}
+.case-tools{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+details.ans{border-top:1px solid var(--line)}
+details.ans>summary{min-height:44px;display:flex;align-items:center;gap:10px;font:700 1rem var(--serif);padding:6px 0;list-style:none}
+details.ans>summary::-webkit-details-marker{display:none}
+details.ans>summary::before{content:"+";display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;border:1px solid var(--line);font:700 1rem var(--sans);color:var(--accent);flex:none}
+details.ans[open]>summary::before{content:"\2212"}
+details.ans>summary .hint{font:400 .85rem var(--sans);color:var(--soft)}
+.ans-body{padding:0 0 14px 36px}
+.drp{border-left:3px solid var(--line);padding:4px 0 8px 12px;margin:0 0 10px}
+.drp .kat{font:700 .8rem var(--sans);color:var(--accent)}
+.drp p{margin:2px 0}
+.note{border:1px solid var(--line);border-radius:10px;padding:14px 18px;color:var(--soft)}
+.done-btn{margin-top:32px}
+
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr;gap:0}
+  nav.side{position:static;max-height:none;padding:12px 0 0;display:flex;gap:6px;overflow-x:auto}
+  .side h2{display:none}
+  .side a{white-space:nowrap;border:1px solid var(--line);gap:6px}
+  .t-head h2{font-size:1.6rem}
+  .dt thead{display:none}
+  .dt,.dt tbody,.dt tr,.dt td{display:block;width:100%}
+  .dt tr{border-bottom:1px solid var(--line);padding:8px 0}
+  .dt td{border:0;padding:2px 0}
+  .dt td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--soft)}
+  .ans-body{padding-left:0}
+  .top{position:static}
+  .top h1 span{display:none}
+  .case{padding:16px}
+}
+@media (prefers-reduced-motion:no-preference){ .btn,.side a,.tabs button{transition:background .15s,color .15s,border-color .15s} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Lewati ke materi</a>
+<header class="top">
+  <div class="top-in">
+    <h1>{{TITLE}} <span>{{SUBTITLE}}</span></h1>
+    <span class="prog" id="prog" aria-live="polite"></span>
+    <button class="btn" id="clozeBtn" aria-pressed="false" title="Sembunyikan teks yang di-highlight, klik untuk membuka">Mode hafalan</button>
+    <button class="btn" id="themeBtn" aria-label="Ganti tema terang atau gelap">Tema gelap</button>
+  </div>
+</header>
+<div class="wrap">
+  <nav class="side" id="side" aria-label="Daftar topik"></nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+<footer><strong>&copy; {{AUTHOR}}</strong>. Disusun dari berkas sumber kuliah. Fakta bertanda <span class="tag">Luar sumber</span> berasal dari guideline lain: cek ulang dengan dosen sebelum ujian.</footer>
+<script>
+const DATA = /*DATA*/[];
+const META = /*META*/{};
+const L = Object.assign({inti:"Inti",obat:"Obat",obat_cols:["Obat","Dosis","Catatan (MOA, ESO, interaksi)","Sumber"],konseling:"Konseling",praktikum:"Kasus Praktikum",latihan:"Kasus Latihan",tujuan:"Tujuan terapi",algoritma:"Alur tatalaksana",jebakan:"Jebakan ujian & DRP sering muncul"},META.labels||{});
+const AUTHOR = esc(META.author||"");
+const TABS = [["inti",L.inti],["obat",L.obat],["konseling",L.konseling],["praktikum",L.praktikum],["latihan",L.latihan]];
+const HAS = {inti:t=>true, obat:t=>(t.obat||[]).length, konseling:t=>(t.konseling_umum||[]).length, praktikum:t=>!!t.kasus_praktikum, latihan:t=>(t.kasus_latihan||[]).length};
+const GROUPS = META.groups&&META.groups.length ? META.groups : [...new Set(DATA.map(t=>t.group))];
+const KEY = "mm-"+String(META.title||"modul").toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const $ = s => document.querySelector(s);
+
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v); }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+let done = store.get(KEY+"-done",{});
+
+function esc(s){ return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function md(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/==(.+?)==/g,"<mark>$1</mark>"); }
+const tag = s => s ? `<span class="tag">${esc(s)}</span>` : "";
+const list = a => (a&&a.length) ? `<ul class="pts">${a.map(x=>`<li>${md(x)}</li>`).join("")}</ul>` : "";
+
+function nav(curId){
+  $("#side").innerHTML = GROUPS.map(g=>{
+    const ts = DATA.filter(t=>t.group===g);
+    if(!ts.length) return "";
+    return `<h2>${g}</h2>` + ts.map(t=>`<a href="#${t.id}/inti"${t.id===curId?' aria-current="page"':""}>${esc(t.title)}${done[t.id]?'<span class="done" aria-label="sudah paham">&#10003;</span>':""}</a>`).join("");
+  }).join("");
+  const n = Object.keys(done).filter(k=>done[k]&&DATA.some(t=>t.id===k)).length;
+  $("#prog").textContent = DATA.length ? `${n}/${DATA.length} topik paham` : "";
+}
+
+function konsCards(arr,h=4){
+  if(!arr||!arr.length) return `<p class="note">Belum ada poin konseling untuk bagian ini.</p>`;
+  return `<div class="kons">${arr.map(k=>`<div class="kc"><h${h} class="kh">${md(k.obat)}</h${h}>${list(k.poin)}</div>`).join("")}</div>`;
+}
+
+function soap(s){
+  if(!s) return "";
+  const sec = (key,title,hint,body) => body ? `<details class="ans" data-k="${key}"><summary>${title} <span class="hint">${hint}</span></summary><div class="ans-body">${body}</div></details>` : "";
+  const A = (s.A||[]).map(a=>`<div class="drp"><div class="kat">${md(a.drp)}${tag(a.src)}</div><p><strong>${md(a.masalah)}</strong></p><p>${md(a.analisis)}</p></div>`).join("");
+  const P = (s.P||[]).map(p=>`<div class="drp"><p><strong>${md(p.rekomendasi)}</strong>${tag(p.src)}</p><p>${md(p.alasan)}</p></div>`).join("");
+  return sec("S","S: Subjektif","keluhan, riwayat",list(s.S))
+       + sec("O","O: Objektif","vital sign, lab, pemeriksaan",list(s.O))
+       + sec("A","A: Assessment","masalah + DRP",A)
+       + sec("P","P: Plan","rekomendasi apoteker",P)
+       + sec("M","Monitoring","parameter + target",list(s.monitoring));
+}
+
+function caseBlock(c,isLatihan,i){
+  const kons = c.konseling&&c.konseling.length ? `<details class="ans"><summary>Konseling pasien <span class="hint">yang di-highlight wajib diucapkan</span></summary><div class="ans-body">${konsCards(c.konseling)}</div></details>` : "";
+  const nf = c.non_farmakologi&&c.non_farmakologi.length ? `<details class="ans"><summary>Non-farmakologi</summary><div class="ans-body">${list(c.non_farmakologi)}</div></details>` : "";
+  return `<article class="case">
+    <h3>${md(c.judul|| (isLatihan?`Latihan ${i+1}`:"Kasus"))}</h3>
+    <p class="story">${md(c.kasus)}</p>
+    ${c.resep&&c.resep.length?`<div class="rx" aria-label="Resep"><ul>${c.resep.map(r=>`<li>${md(String(r).replace(/^\s*R\/\s*/,""))}</li>`).join("")}</ul></div>`:""}
+    ${c.pertanyaan&&c.pertanyaan.length?`<div class="qs"><strong>Kerjakan dulu, baru buka jawaban:</strong><ol>${c.pertanyaan.map(q=>`<li>${md(q)}</li>`).join("")}</ol></div>`:""}
+    <div class="case-tools"><button class="btn" data-act="openall" aria-pressed="false">Buka semua jawaban</button></div>
+    ${soap(c.soap)}${(c.jawaban||[]).map((j,k)=>`<details class="ans"><summary>${md(j.t||`Jawaban ${k+1}`)}</summary><div class="ans-body">${list(j.p)}</div></details>`).join("")}${kons}${nf}
+  </article>`;
+}
+
+function panel(t,tab){
+  switch(tab){
+    case "inti": return `
+      <div class="cols">${(t.intisari||[]).map(b=>`<div class="blk"><h3>${md(b.t)}</h3>${list(b.p)}</div>`).join("")}</div>
+      ${t.tujuan_terapi&&t.tujuan_terapi.length?`<section class="sec"><h3>${esc(L.tujuan)}</h3>${list(t.tujuan_terapi)}</section>`:""}
+      ${t.algoritma&&t.algoritma.length?`<section class="sec"><h3>${esc(L.algoritma)}</h3><ol class="algo">${t.algoritma.map(a=>`<li><b>${md(a.step)}${tag(a.src)}</b>${md(a.isi)}</li>`).join("")}</ol></section>`:""}
+      ${t.jebakan&&t.jebakan.length?`<section class="sec trap"><h3>${esc(L.jebakan)}</h3>${list(t.jebakan)}</section>`:""}`;
+    case "obat": {
+      const rows = t.obat||[];
+      if(!rows.length) return `<p class="note">Belum ada tabel untuk topik ini.</p>`;
+      const C = L.obat_cols.map(esc);
+      let last=null, body="";
+      rows.forEach(o=>{
+        if(o.kelas&&o.kelas!==last){ body+=`<tr class="kls"><td colspan="4">${md(o.kelas)}</td></tr>`; last=o.kelas; }
+        body+=`<tr><td>${md(o.obat)}</td><td data-l="${C[1]}">${md(o.dosis)}</td><td data-l="${C[2]}">${md(o.catatan)}</td><td data-l="${C[3]}">${tag(o.src)||"-"}</td></tr>`;
+      });
+      return `<table class="dt"><thead><tr>${C.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table>`;
+    }
+    case "konseling": return `<p class="legend"><mark>Teks ber-highlight</mark> = poin yang wajib ${META.mode==="umum"?"dihafal":"diucapkan ke pasien"}. Nyalakan <strong>Mode hafalan</strong> untuk menyembunyikannya dan menguji diri.</p>${konsCards(t.konseling_umum,3)}`;
+    case "praktikum": return t.kasus_praktikum ? caseBlock(t.kasus_praktikum,false,0) : "";
+    case "latihan": return (t.kasus_latihan&&t.kasus_latihan.length) ? `<p class="legend">Disusun dari sumber, dengan sudut berbeda dari soal dosen. Jawaban tersembunyi sampai dibuka.</p>`+t.kasus_latihan.map((c,i)=>caseBlock(c,true,i)).join("")
+      : `<p class="note">Belum ada latihan untuk topik ini.</p>`;
+  }
+  return "";
+}
+
+function render(){
+  if(!DATA.length){ $("#main").innerHTML=`<p class="note">Data materi tidak termuat. Buka ulang file ini atau bangun ulang dengan build.py.</p>`; nav(); return; }
+  let [id,tab] = location.hash.slice(1).split("/");
+  let t = DATA.find(x=>x.id===id) || DATA[0];
+  const tabs = TABS.filter(([k])=>HAS[k](t));
+  if(!tabs.some(x=>x[0]===tab)) tab="inti";
+  nav(t.id);
+  $("#main").innerHTML = `
+    <div class="t-head"><div><div class="grp">${esc(t.group)}</div><h2>${esc(t.title)}</h2></div>${AUTHOR?`<p class="by">By <strong>${AUTHOR}</strong></p>`:""}</div>
+    ${t.sources&&t.sources.length?`<p class="src">Sumber: ${t.sources.map(esc).join("; ")}</p>`:""}
+    <div class="tabs" role="tablist" aria-label="Bagian materi">${tabs.map(([k,l])=>`<button role="tab" id="tab-${k}" aria-selected="${k===tab}" aria-controls="panel" tabindex="${k===tab?0:-1}" data-tab="${k}">${esc(l)}</button>`).join("")}</div>
+    <div id="panel" role="tabpanel" aria-labelledby="tab-${tab}">${panel(t,tab)}</div>
+    <button class="btn done-btn" id="doneBtn" aria-pressed="${!!done[t.id]}">${done[t.id]?"&#10003; Sudah paham":"Tandai sudah paham"}</button>`;
+  document.title = `${t.title} | ${META.title||"Modul"}`;
+}
+
+document.addEventListener("click",e=>{
+  const tb = e.target.closest("[data-tab]");
+  if(tb){ const id=(location.hash.slice(1).split("/")[0])||DATA[0].id; location.hash=`${id}/${tb.dataset.tab}`; return; }
+  const oa = e.target.closest('[data-act="openall"]');
+  if(oa){ const open = oa.getAttribute("aria-pressed")!=="true"; oa.closest(".case").querySelectorAll("details.ans").forEach(d=>d.open=open); oa.setAttribute("aria-pressed",open); oa.textContent=open?"Tutup semua jawaban":"Buka semua jawaban"; return; }
+  if(e.target.id==="doneBtn"){ const id=(DATA.find(x=>x.id===location.hash.slice(1).split("/")[0])||DATA[0]).id; done[id]=!done[id]; store.set(KEY+"-done",done); render(); $("#doneBtn").focus(); return; }
+  const m = e.target.closest("mark");
+  if(m && document.body.classList.contains("cloze")) m.classList.toggle("show");
+});
+document.addEventListener("keydown",e=>{
+  const m = e.target.closest && e.target.closest("mark");
+  if(m && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); m.classList.toggle("show"); return; }
+  const tb = e.target.closest && e.target.closest('[role="tab"]');
+  if(tb && (e.key==="ArrowRight"||e.key==="ArrowLeft")){
+    const all=[...document.querySelectorAll('[role="tab"]')]; const i=all.indexOf(tb);
+    const nx=all[(i+(e.key==="ArrowRight"?1:-1)+all.length)%all.length]; nx.click(); setTimeout(()=>{const f=document.querySelector(`[data-tab="${nx.dataset.tab}"]`); f&&f.focus();},0);
+  }
+});
+
+function setCloze(on){
+  document.body.classList.toggle("cloze",on);
+  $("#clozeBtn").setAttribute("aria-pressed",on);
+  document.querySelectorAll("mark").forEach(m=>{ m.classList.remove("show"); if(on){m.tabIndex=0;m.setAttribute("role","button");m.setAttribute("aria-label","Teks tersembunyi, tekan untuk membuka");} else {m.removeAttribute("tabindex");m.removeAttribute("role");m.removeAttribute("aria-label");} });
+}
+$("#clozeBtn").addEventListener("click",()=>setCloze(!document.body.classList.contains("cloze")));
+new MutationObserver(()=>{ if(document.body.classList.contains("cloze")) setCloze(true); }).observe($("#main"),{childList:true});
+
+function isDark(){ const t=document.documentElement.dataset.theme; return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches; }
+function syncTheme(){ $("#themeBtn").textContent = isDark()?"Tema terang":"Tema gelap"; }
+const savedTheme = store.get("mm-theme",null); if(savedTheme) document.documentElement.dataset.theme=savedTheme;
+$("#themeBtn").addEventListener("click",()=>{ const t=isDark()?"light":"dark"; document.documentElement.dataset.theme=t; store.set("mm-theme",t); syncTheme(); });
+syncTheme();
+
+window.addEventListener("hashchange",()=>{ render(); $("#main").focus({preventScroll:true}); window.scrollTo(0,0); });
+render();
+</script>
+</body>
+</html>
